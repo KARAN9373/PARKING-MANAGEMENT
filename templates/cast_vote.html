@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cast Your Vote</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: #ffffff;
+            background: url('/static/images/vote_bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.75);
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px cyan;
+        }
+
+        .vote-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .party-card {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid cyan;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            width: 220px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .party-card:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px cyan;
+        }
+
+        .party-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .party-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: cyan;
+        }
+
+        .error {
+            text-align: center;
+            color: red;
+            font-size: 1.2rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 20px;
+            background-color: rgba(0, 255, 216, 0.1);
+            border: 2px solid #00ffd8;
+            color: #00ffd8;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-shadow: 0 0 8px #00ffd8;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: rgba(0, 255, 216, 0.3);
+            box-shadow: 0 0 20px #00ffd8;
+            transform: scale(1.05);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Optional Background Video (Uncomment below if you prefer video over image)
+<video autoplay muted loop id="bg-video" style="position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -1;">
+    <source src="/static/videos/voting_bg.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+-->
+
+<div class="overlay">
+    <h1>Cast Your Vote</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="vote-container">
+            <button type="submit" name="party" value="Bharatiya Janata Party" class="party-card">
+                <img src="/static/logos/bjp.png" alt="BJP">
+                <div class="party-name">Bharatiya Janata Party</div>
+            </button>
+            <button type="submit" name="party" value="Indian National Congress" class="party-card">
+                <img src="/static/logos/inc.png" alt="INC">
+                <div class="party-name">Indian National Congress</div>
+            </button>
+            <button type="submit" name="party" value="Aam Aadmi Party" class="party-card">
+                <img src="/static/logos/aap.png" alt="AAP">
+                <div class="party-name">Aam Aadmi Party</div>
+            </button>
+            <button type="submit" name="party" value="Bahujan Samaj Party" class="party-card">
+                <img src="/static/logos/bsp.png" alt="BSP">
+                <div class="party-name">Bahujan Samaj Party</div>
+            </button>
+        </div>
+    </form>
+
+    <div style="text-align: center;">
+        <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

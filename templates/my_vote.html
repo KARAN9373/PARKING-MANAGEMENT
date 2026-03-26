@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Vote</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: black;
+      color: #00ffd8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Fullscreen background video */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.4);
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #00ffd8;
+      border-radius: 15px;
+      padding: 40px;
+      max-width: 600px;
+      box-shadow: 0 0 25px #00ffd8;
+      animation: fadeIn 1s ease-in-out;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #00ffd8, 0 0 20px #00ffd8;
+      margin-bottom: 30px;
+    }
+
+    .info {
+      font-size: 1.2rem;
+      margin: 10px 0;
+      text-shadow: 0 0 5px #00ffd8;
+    }
+
+    .no-vote {
+      font-size: 1.2rem;
+      color: #ff4b4b;
+      margin-top: 30px;
+      text-shadow: 0 0 10px #ff4b4b;
+    }
+
+    .back-btn {
+      margin-top: 40px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      color: #00ffd8;
+      background-color: transparent;
+      border: 2px solid #00ffd8;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      text-shadow: 0 0 10px #00ffd8;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .back-btn:hover {
+      background-color: rgba(0, 255, 216, 0.1);
+      box-shadow: 0 0 20px #00ffd8;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .container { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="{{ url_for('static', filename='video.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="container">
+    <h1>My Vote</h1>
+
+    {% if vote %}
+      <div class="info"><strong>Name:</strong> {{ user.name }}</div>
+      <div class="info"><strong>Aadhar:</strong> {{ user.aadhar }}</div>
+      <div class="info"><strong>Voted Party:</strong> {{ vote.party }}</div>
+    {% else %}
+      <div class="no-vote">You have not casted your vote yet.</div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

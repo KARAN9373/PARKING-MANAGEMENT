@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Votes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: black;
+      color: #00ffd8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.3);
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #00ffd8;
+      border-radius: 15px;
+      padding: 40px;
+      margin-top: 40px;
+      max-width: 900px;
+      width: 90%;
+      box-shadow: 0 0 25px #00ffd8;
+      animation: fadeIn 0.8s ease-in-out;
+      z-index: 1;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 0 0 15px #00ffd8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid #00ffd8;
+    }
+
+    th {
+      background-color: rgba(0, 255, 216, 0.1);
+      color: #00ffd8;
+      text-shadow: 0 0 5px #00ffd8;
+    }
+
+    tr:hover {
+      background-color: rgba(0, 255, 216, 0.1);
+      transform: scale(1.01);
+    }
+
+    tr {
+      transition: all 0.2s ease-in-out;
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      color: #00ffd8;
+      background-color: transparent;
+      border: 2px solid #00ffd8;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      text-shadow: 0 0 5px #00ffd8;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: rgba(0, 255, 216, 0.1);
+      box-shadow: 0 0 15px #00ffd8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      table, th, td { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="{{ url_for('static', filename='video.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="container">
+    <h1>All Casted Votes</h1>
+    {% if votes %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Aadhar (Last 4 Digits)</th>
+            <th>Party Voted</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for vote in votes %}
+            <tr>
+              <td>{{ vote.name }}</td>
+              <td>{{ vote.aadhar_last4 }}</td>
+              <td>{{ vote.party }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No votes have been cast yet.</p>
+    {% endif %}
+    <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+  </div>
+</body>
+</html>
